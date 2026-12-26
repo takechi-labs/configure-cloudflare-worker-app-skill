@@ -2,7 +2,7 @@
 name: configure-cloudflare-worker-app-skill
 description: "文脈: Web ページの Cloudflare での公開。種類: アプリケーションスキル。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
 metadata:
-  skill-version: "0.1.1"
+  skill-version: "0.1.2"
   design-name: "人の判断を切り出すAgent Skillsの設計"
   design-version: "9.0.0"
   design-url: "https://app.notion.com/p/3eaf2fd6925e8102b86fee3b6b3dd5a3"
@@ -39,7 +39,8 @@ uv run <skill-dir>/../cloudflare-generic-logic-skill/scripts/cf_cli.py account <
 uv run <skill-dir>/../cloudflare-generic-logic-skill/scripts/cf_cli.py login <プロファイル> account-settings.read user-details.read workers-scripts.read access-app.read access-app.write access-policy.read access-policy.write --no-browser
 ```
 
-3. 目的のアカウントと違えば、何も変えずに、ログインし直してもらう。
+3. アカウントが2つ以上見えて決められないと出たら、目的のアカウントの名前を `--account` で付けて、もう一度確かめる。3-1のコマンドにも、同じものを付ける。どれが目的か分からなければ、指示者に聞く。
+4. 目的のアカウントと違えば、何も変えずに、ログインし直してもらう。
 
 ## 2. 直したら、自動で公開されるようにしたい
 
@@ -79,7 +80,7 @@ uv run <skill-dir>/scripts/register_deploy_key.py <所有者>/<リポジトリ> 
 2. 次を `--dry-run` を付けて実行し、変わることが指示のとおりかを確かめてから、付けずに実行する。外すときは `--allow` を `--remove` に替える。
 
 ```bash
-uv run <skill-dir>/scripts/worker_access.py set <プロファイル> <Worker> --allow <メールアドレス> [<メールアドレス>...] [--dry-run]
+uv run <skill-dir>/scripts/worker_access.py set <プロファイル> <Worker> [--account <アカウントの名前>] --allow <メールアドレス> [<メールアドレス>...] [--dry-run]
 ```
 
    - ポリシーとアプリが無ければ作り、その Worker だけに付ける。今の設定を見るだけなら、`set` を `show` に替え、`--allow` を付けない。
