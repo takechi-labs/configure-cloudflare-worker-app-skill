@@ -1,3 +1,11 @@
+---
+sources:
+  S1:
+    name: "Cloudflare Docs: API token templates"
+    url: "https://developers.cloudflare.com/fundamentals/api/reference/template/"
+    checked: "2026-12-26"
+---
+
 # 公開用の鍵の扱いの理由
 
 [判断ファイル](../references/deploy-key.md)
@@ -12,6 +20,9 @@
 
 1. （原因）画面で作った鍵を登録してもらったら、R2 の鍵の形をした値が入り、公開が失敗した。（発生日：2026-12-26）
 2. （根拠）作成者が、コマンドで作る案と画面で作る案のうち、コマンドで作る案を選んだ。（決定日：2026-12-26）
+3. （知見）`cf` 1.4.0 の一時のログインで、この権限だけの鍵を作り、`workers.dev` に置くだけの Worker を wrangler 4.173.1 で公開できた。（実測：2026-12-26〜2026-12-26・1件）
+4. （知見）この権限だけの鍵では、KV の一覧の取得が 10000 で断られた。（実測：2026-12-26〜2026-12-26・1件）
+5. （知見）ひな形「Edit Cloudflare Workers」には、独自ドメイン側の Workers Routes と、KV・R2 の書き込みの権限も入っている。（出典：S1）
 
 ### 2. AIエージェントは、鍵の値も、鍵を作れるログインも持たない
 
